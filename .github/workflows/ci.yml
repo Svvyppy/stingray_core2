@@ -41,14 +41,13 @@ jobs:
           '
       - name: Smoke test rqt on a virtual display
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth
+          if ! command -v xvfb-run; then sudo apt-get update -qq && sudo apt-get install -y xvfb xauth; fi
           xvfb-run -a bash -ec '
             bash tools/prepare-display.sh
             docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
               -e DISPLAY -e XAUTHORITY=/tmp/auth -e QT_X11_NO_MITSHM=1 \
               -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
               -v "$HOME/.cache/stingray-core2/x11/authority:/tmp/auth:ro" \
-              stingray-dev timeout 12s rqt --standalone rqt_graph || result=$?
-            test "${result:-0}" = 124
+              stingray-dev timeout -k 3s 12s rqt --standalone rqt_graph || result=$?
+            case "${result:-0}" in 124|137) exit 0 ;; *) exit 1 ;; esac
           '
