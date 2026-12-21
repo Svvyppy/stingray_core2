@@ -4,10 +4,10 @@ cd "$(dirname "$0")/.."
 source /opt/ros/jazzy/setup.bash
 
 lint() {
-    clang-format-18 --dump-config --style=file >/dev/null
-    clang-tidy-18 --verify-config
+    clang-format-20 --dump-config --style=file >/dev/null
+    clang-tidy-20 --verify-config
     find src -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.c' -o -name '*.cc' \) \
-        -exec clang-format-18 --dry-run --Werror {} +
+        -exec clang-format-20 --dry-run --Werror {} +
     ruff check .
     ruff format --check .
     python3 - <<'PY'

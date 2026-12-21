@@ -28,3 +28,12 @@ jobs:
         run: |
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$PWD:/ws" -w /ws stingray-dev bash tools/workspace.sh check
+      - name: Verify LLVM and GUI tools
+        run: |
+          docker run --rm stingray-dev bash -ec '
+            for tool in clang clang++ clangd clang-format clang-tidy; do
+              "$tool" --version | grep "version 20"
+            done
+            command -v rqt rviz2
+            ros2 pkg prefix rqt_graph
+          '

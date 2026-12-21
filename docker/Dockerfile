@@ -2,13 +2,19 @@ FROM ros:jazzy-ros-base
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential cmake git gdb ninja-build sudo \
-    clangd-18 clang-format-18 clang-tidy-18 \
+    clang-20 clangd-20 clang-format-20 clang-tidy-20 \
     libeigen3-dev libmodbus-dev python3-yaml python3-venv \
     python3-colcon-common-extensions python3-rosdep \
     ros-jazzy-ros2-control ros-jazzy-ros2-controllers \
     ros-jazzy-control-toolbox ros-jazzy-rmw-cyclonedds-cpp \
+    ros-jazzy-rqt ros-jazzy-rqt-common-plugins ros-jazzy-rviz2 \
+    ros-jazzy-joy ros-jazzy-tf2-tools libgl1-mesa-dri mesa-utils xauth \
     ros-jazzy-xacro ros-jazzy-robot-state-publisher \
     && rm -rf /var/lib/apt/lists/*
+
+RUN for tool in clang clang++ clangd clang-format clang-tidy; do \
+        ln -s "/usr/bin/$tool-20" "/usr/local/bin/$tool"; \
+    done
 
 RUN python3 -m venv /opt/lint && /opt/lint/bin/pip install --no-cache-dir ruff==0.11.12 \
     && ln -s /opt/lint/bin/ruff /usr/local/bin/ruff
