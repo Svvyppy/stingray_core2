@@ -1,8 +1,7 @@
 services:
   dev:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
+    image: stingray-core2-dev:local
+    pull_policy: never
     init: true
     command: sleep infinity
     working_dir: /ws

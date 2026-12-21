@@ -1,7 +1,7 @@
 {
   "name": "Stingray Core 2 · Jazzy",
   "remoteUser": "developer",
-  "updateRemoteUserUID": true,
+  "updateRemoteUserUID": false,
   "postCreateCommand": "bash tools/workspace.sh build",
   "customizations": {
     "vscode": {
@@ -41,6 +41,7 @@
   "shutdownAction": "stopCompose",
   "initializeCommand": [
     "bash",
-    "tools/prepare-display.sh"
+    "tools/dev.sh",
+    "build"
   ]
 }

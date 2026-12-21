@@ -25,7 +25,17 @@ jobs:
           for script in tools/*.sh; do bash -n "$script"; done
           docker compose config --quiet
       - name: Build Jazzy environment
-        run: docker build -f docker/Dockerfile -t stingray-dev .
+        run: |
+          bash tools/dev.sh build
+          docker tag stingray-core2-dev:local stingray-dev
+      - name: Verify workspace ownership and Git
+        run: |
+          docker run --rm -v "$PWD:/ws" -w /ws stingray-dev bash -ec '
+            test -w "$HOME"
+            test "$(id -u)" = "$(stat -c %u /ws)"
+            git status --short
+            ssh -V
+          '
       - name: Check workspace
         run: |
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
