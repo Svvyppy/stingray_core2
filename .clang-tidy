@@ -1,0 +1,8 @@
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  cppcoreguidelines-slicing
+HeaderFilterRegex: '(^|.*/)src/.*'

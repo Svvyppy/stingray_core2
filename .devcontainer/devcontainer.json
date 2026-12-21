@@ -1,0 +1,47 @@
+{
+  "name": "Stingray Core 2 · Jazzy",
+  "remoteUser": "developer",
+  "updateRemoteUserUID": false,
+  "postCreateCommand": "bash tools/workspace.sh build",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "charliermarsh.ruff",
+        "ms-python.python",
+        "redhat.vscode-yaml",
+        "editorconfig.editorconfig",
+        "github.vscode-github-actions"
+      ],
+      "settings": {
+        "clangd.path": "/usr/bin/clangd-20",
+        "clangd.arguments": [
+          "--background-index",
+          "--clang-tidy",
+          "--compile-commands-dir=${workspaceFolder}/build"
+        ],
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "[cpp]": {
+          "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+        },
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "files.exclude": {
+          "**/build": true,
+          "**/install": true,
+          "**/log": true
+        }
+      }
+    }
+  },
+  "dockerComposeFile": "../compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/ws",
+  "shutdownAction": "stopCompose",
+  "initializeCommand": [
+    "bash",
+    "tools/dev.sh",
+    "build"
+  ]
+}
