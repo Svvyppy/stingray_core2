@@ -15,7 +15,7 @@ services:
       - "44"
       - "46"
       - "${INPUT_GID:-65534}"
-      - "${RENDER_GID:-65534}"
+      - "${RENDER_GID:-65533}"
     environment:
       DISPLAY: "${DISPLAY:-}"
       XAUTHORITY: /tmp/stingray-x11/authority
