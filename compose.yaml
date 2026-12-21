@@ -1,0 +1,31 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    init: true
+    command: sleep infinity
+    working_dir: /ws
+    network_mode: host
+    device_cgroup_rules:
+      - "c *:* rwm"
+      - "b *:* rwm"
+    group_add:
+      - "20"
+      - "44"
+      - "46"
+      - "${INPUT_GID:-65534}"
+      - "${RENDER_GID:-65534}"
+    environment:
+      DISPLAY: "${DISPLAY:-}"
+      XAUTHORITY: /tmp/stingray-x11/authority
+      QT_X11_NO_MITSHM: "1"
+      QT_QPA_PLATFORM: xcb
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-0}"
+      LIBGL_ALWAYS_SOFTWARE: "${LIBGL_ALWAYS_SOFTWARE:-0}"
+    volumes:
+      - .:/ws
+      - /dev:/dev
+      - /run/udev:/run/udev:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${HOME}/.cache/stingray-core2/x11:/tmp/stingray-x11:ro

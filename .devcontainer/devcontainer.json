@@ -1,9 +1,5 @@
 {
   "name": "Stingray Core 2 · Jazzy",
-  "build": {
-    "dockerfile": "../docker/Dockerfile",
-    "context": ".."
-  },
   "remoteUser": "developer",
   "updateRemoteUserUID": true,
   "postCreateCommand": "bash tools/workspace.sh build",
@@ -38,5 +34,13 @@
         }
       }
     }
-  }
+  },
+  "dockerComposeFile": "../compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/ws",
+  "shutdownAction": "stopCompose",
+  "initializeCommand": [
+    "bash",
+    "tools/prepare-display.sh"
+  ]
 }

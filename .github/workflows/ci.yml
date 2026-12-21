@@ -21,7 +21,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate scripts
-        run: bash -n tools/workspace.sh
+        run: |
+          for script in tools/*.sh; do bash -n "$script"; done
+          docker compose config --quiet
       - name: Build Jazzy environment
         run: docker build -f docker/Dockerfile -t stingray-dev .
       - name: Check workspace
@@ -36,4 +38,17 @@ jobs:
             done
             command -v rqt rviz2
             ros2 pkg prefix rqt_graph
+          '
+      - name: Smoke test rqt on a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth
+          xvfb-run -a bash -ec '
+            bash tools/prepare-display.sh
+            docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+              -e DISPLAY -e XAUTHORITY=/tmp/auth -e QT_X11_NO_MITSHM=1 \
+              -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
+              -v "$HOME/.cache/stingray-core2/x11/authority:/tmp/auth:ro" \
+              stingray-dev timeout 12s rqt --standalone rqt_graph || result=$?
+            test "${result:-0}" = 124
           '
