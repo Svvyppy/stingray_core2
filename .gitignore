@@ -1,0 +1,17 @@
+/build/
+/install/
+/log/
+.cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.mcap
+*.db3
+*.bag
+compile_commands.json
