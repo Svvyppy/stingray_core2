@@ -5,6 +5,6 @@
   <xacro:arg name="mock_control" default="false"/>
   <xacro:if value="$(arg mock_control)">
     <xacro:include filename="$(find stingray_description)/urdf/common/mock_thrusters.xacro"/>
-    <xacro:mock_thrusters names="${sorted(xacro.load_yaml('thrusters.yaml').thrusters)}"/>
+    <xacro:mock_thrusters names="${python.sorted(xacro.load_yaml('thrusters.yaml').thrusters)}"/>
   </xacro:if>
 </robot>

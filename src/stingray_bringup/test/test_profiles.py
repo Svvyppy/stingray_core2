@@ -29,3 +29,6 @@ def test_mock_interfaces(profile, count):
         assert robot.find(f"joint[@name='{name}'][@type='continuous']") is not None
         for tag in ('command_interface', 'state_interface'):
             assert channel.find(f"{tag}[@name='thrust']") is not None
+        position = channel.find("state_interface[@name='position']")
+        assert position is not None
+        assert position.findtext("param[@name='initial_value']") == '0.0'
