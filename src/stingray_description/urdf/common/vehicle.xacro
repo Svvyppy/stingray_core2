@@ -1,0 +1,76 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="thruster.xacro"/>
+
+  <xacro:macro name="check_vector" params="data field label">
+    <xacro:property name="v" value="${data.get(field)}"/>
+    <xacro:property name="valid" lazy_eval="false"
+      value="${(python.isinstance(v, list) and len(v) == 3 and python.all([python.type(n) in (int,float) and isfinite(n) for n in v])) or xacro.fatal(label + '.' + field + ' — нужны три конечных числа')}"/>
+  </xacro:macro>
+
+  <xacro:macro name="pose" params="data label">
+    <xacro:check_vector data="${data}" field="position" label="${label}"/>
+    <xacro:check_vector data="${data}" field="rpy" label="${label}"/>
+    <origin xyz="${' '.join(map(str,data.position))}" rpy="${' '.join(map(str,data.rpy))}"/>
+  </xacro:macro>
+
+  <xacro:macro name="fixed" params="frame data label">
+    <joint name="${frame}_joint" type="fixed">
+      <parent link="${data.get('parent') or xacro.fatal(label + '.parent')}"/>
+      <child link="${frame}"/>
+      <xacro:pose data="${data}" label="${label}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="hull" params="data">
+    <xacro:property name="dimensions" value="${['length','height','width']}"/>
+    <xacro:property name="size" lazy_eval="false"
+      value="${[data[k] if python.type(data.get(k)) in (int,float) and isfinite(data[k]) and data[k] > 0 else xacro.fatal('geometry.yaml hull.' + k + ' — нужно положительное число') for k in dimensions]}"/>
+    <visual>
+      <xacro:pose data="${data}" label="geometry.yaml hull"/>
+      <geometry>
+        <xacro:if value="${bool(data.get('mesh'))}"><mesh filename="${data.mesh}"/></xacro:if>
+        <xacro:unless value="${bool(data.get('mesh'))}"><box size="${' '.join(map(str,size))}"/></xacro:unless>
+      </geometry>
+      <material name="hull_blue"><color rgba="0.15 0.62 0.91 0.42"/></material>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="sensor" params="name data">
+    <xacro:property name="label" value="sensors.yaml ${name}"/>
+    <xacro:property name="frame" value="${data.get('frame') or xacro.fatal(label + '.frame')}"/>
+    <link name="${frame}">
+      <visual name="${data.get('model') or xacro.fatal(label + '.model')}">
+        <geometry>
+          <xacro:if value="${bool(data.get('mesh'))}"><mesh filename="${data.mesh}"/></xacro:if>
+          <xacro:unless value="${bool(data.get('mesh'))}"><box size="0.085 0.055 0.07"/></xacro:unless>
+        </geometry>
+        <material name="${name}_gold"><color rgba="1 0.65 0.06 1"/></material>
+      </visual>
+    </link>
+    <xacro:fixed frame="${frame}" data="${data}" label="${label}"/>
+  </xacro:macro>
+
+  <xacro:macro name="devices" params="items names kind">
+    <xacro:if value="${len(names) > 0}">
+      <xacro:call macro="${kind}" name="${names[0]}" data="${items[names[0]] if names[0] in items else None or xacro.fatal(kind + 's.yaml ' + names[0])}"/>
+      <xacro:devices items="${items}" names="${names[1:]}" kind="${kind}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="vehicle" params="directory count">
+    <link name="base_link"/>
+    <link name="base_link_fur">
+      <xacro:hull data="${xacro.load_yaml(directory + '/geometry.yaml').hull}"/>
+    </link>
+    <joint name="base_link_fur_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="base_link_fur"/>
+      <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
+    </joint>
+    <xacro:property name="motors" value="${xacro.load_yaml(directory + '/thrusters.yaml').thrusters}"/>
+    <xacro:devices items="${motors}" names="${['thruster_%02d' % i for i in python.range(1,count+1)]}" kind="thruster"/>
+    <xacro:property name="check_count" lazy_eval="false" value="${len(motors)==count or xacro.fatal('thrusters.yaml — лишние движители')}"/>
+    <xacro:property name="sensors" value="${xacro.load_yaml(directory + '/sensors.yaml').sensors}"/>
+    <xacro:devices items="${sensors}" names="${list(sensors)}" kind="sensor"/>
+  </xacro:macro>
+</robot>

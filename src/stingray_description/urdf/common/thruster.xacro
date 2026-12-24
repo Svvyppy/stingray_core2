@@ -1,0 +1,22 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="thruster" params="name data">
+    <link name="${name}_link">
+      <visual>
+        <xacro:if value="${bool(data.get('mesh'))}">
+          <geometry><mesh filename="${data.mesh}"/></geometry>
+        </xacro:if>
+        <xacro:unless value="${bool(data.get('mesh'))}">
+          <origin rpy="0 ${pi/2} 0"/>
+          <geometry><cylinder radius="0.065" length="0.12"/></geometry>
+        </xacro:unless>
+        <material name="${name}_body"><color rgba="0.15 0.21 0.28 1"/></material>
+      </visual>
+      <visual>
+        <origin xyz="0.078 0 0" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.03" length="0.036"/></geometry>
+        <material name="${name}_positive"><color rgba="1 0.2 0.05 1"/></material>
+      </visual>
+    </link>
+    <xacro:fixed frame="${name}_link" data="${data}" label="thrusters.yaml ${name}"/>
+  </xacro:macro>
+</robot>

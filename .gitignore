@@ -1,4 +1,4 @@
-/build/
+*/build/*
 /install/
 /log/
 .cache/
@@ -15,3 +15,6 @@ __pycache__/
 *.db3
 *.bag
 compile_commands.json
+build/*
+*/log/*
+*/install/*

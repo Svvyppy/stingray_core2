@@ -1,0 +1,42 @@
+# Заполните по CAD в base_link_fur.
+thrusters:
+  thruster_01:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_02:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_03:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_04:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_05:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_06:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_07:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_08:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_09:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  thruster_10:
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]

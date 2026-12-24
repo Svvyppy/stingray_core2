@@ -1,0 +1,41 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 36; 43; 55
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.2
+      Plane Cell Count: 14
+      Offset: {X: 0, Y: 0, Z: -0.3}
+      Alpha: 0.3
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Axes: true
+      Show Arrows: false
+      Show Names: false
+      Marker Scale: 0.62
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.45
+      Pitch: 0.56
+      Yaw: 0.98
+      Target Frame: base_link
+Window Geometry:
+  Width: 1200
+  Height: 800
