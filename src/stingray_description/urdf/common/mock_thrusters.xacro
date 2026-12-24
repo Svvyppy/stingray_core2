@@ -1,0 +1,36 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Keep each fixed housing frame. Only the propeller can rotate. -->
+  <xacro:macro name="mock_rotors" params="names">
+    <xacro:if value="${len(names) > 0}">
+      <link name="${names[0]}_rotor"/>
+      <joint name="${names[0]}" type="continuous">
+        <parent link="${names[0]}_link"/>
+        <child link="${names[0]}_rotor"/>
+        <axis xyz="1 0 0"/>
+      </joint>
+      <xacro:mock_rotors names="${names[1:]}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="mock_channels" params="names">
+    <xacro:if value="${len(names) > 0}">
+      <joint name="${names[0]}">
+        <command_interface name="thrust"/>
+        <state_interface name="thrust">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+      </joint>
+      <xacro:mock_channels names="${names[1:]}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="mock_thrusters" params="names">
+    <xacro:mock_rotors names="${names}"/>
+    <ros2_control name="ThrusterSystem" type="system">
+      <hardware>
+        <plugin>mock_components/GenericSystem</plugin>
+      </hardware>
+      <xacro:mock_channels names="${names}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

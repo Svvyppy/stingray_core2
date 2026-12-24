@@ -7,7 +7,7 @@ import xacro
 import yaml
 from ament_index_python.packages import get_package_share_path
 
-DEMO = get_package_share_path("stingray_description") / "fixtures/demo"
+DEMO = get_package_share_path("stingray_description") / "robots/demo"
 
 
 def expand(profile):

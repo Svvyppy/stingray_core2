@@ -11,7 +11,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 def display(context):
     share = get_package_share_path("stingray_description")
     robot = LaunchConfiguration("robot").perform(context)
-    profile = share / ("fixtures" if robot == "demo" else "robots") / robot
+    profile = share / "robots" / robot
     xml = xacro.process_file(str(profile / "robot.urdf.xacro")).toxml()
     return [
         Node(
@@ -34,7 +34,12 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "robot",
                 default_value="demo",
-                choices=["demo", "neowelt"],
+                choices=sorted(
+                    path.parent.name
+                    for path in (get_package_share_path("stingray_description") / "robots").glob(
+                        "*/robot.urdf.xacro"
+                    )
+                ),
                 description="demo — учебная модель с условными размерами",
             ),
             DeclareLaunchArgument("use_rviz", default_value="true"),

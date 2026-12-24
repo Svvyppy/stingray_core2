@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<robot name="bench2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find stingray_description)/urdf/stingray.urdf.xacro"/>
+</robot>

@@ -20,19 +20,8 @@ def _resolve_profile(robot: str, description: Path, bringup: Path) -> tuple[Path
     model = description / 'robots' / robot / 'robot.urdf.xacro'
     config = bringup / 'config' / robot / 'controllers.yaml'
 
-    # The original two-channel bench has its own URDF and controller list.
-    if robot == 'bench2' and not model.exists() and not config.exists():
-        model = description / 'urdf' / 'stingray.urdf.xacro'
-        config = bringup / 'config' / 'controllers.yaml'
-    elif robot == 'demo' and not model.exists():
-        model = description / 'fixtures' / 'demo' / 'robot.urdf.xacro'
-
     if not model.is_file():
         names = {p.parent.name for p in (description / 'robots').glob('*/robot.urdf.xacro')}
-        if (description / 'fixtures/demo/robot.urdf.xacro').is_file():
-            names.add('demo')
-        if (description / 'urdf/stingray.urdf.xacro').is_file():
-            names.add('bench2')
         available = ', '.join(sorted(names)) or 'none'
         raise RuntimeError(f'Robot {robot!r}: missing {model}. Installed models: {available}')
     if not config.is_file():
@@ -52,7 +41,7 @@ def _launch_setup(context: LaunchContext) -> list[Node]:
         raise RuntimeError(f'Missing RViz configuration: {rviz_config}. Try use_rviz:=false')
 
     try:
-        xml = xacro.process_file(str(model)).toxml()
+        xml = xacro.process_file(str(model), mappings={'mock_control': 'true'}).toxml()
     except Exception as exc:
         raise RuntimeError(f'Robot {robot!r}: failed to process {model}: {exc}') from exc
 
