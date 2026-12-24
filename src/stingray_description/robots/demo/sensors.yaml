@@ -1,0 +1,14 @@
+# Учебная компоновка, все числа условны.
+sensors:
+  imu:
+    model: vn100
+    frame: imu_link
+    parent: base_link_fur
+    position: [0.14, 0.155, 0]
+    rpy: [0, 0, 0]
+  depth:
+    model: pressure
+    frame: depth_link
+    parent: base_link_fur
+    position: [0.56, -0.15, 0]
+    rpy: [0, 0, 0]
