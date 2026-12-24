@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import xacro
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchContext, LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
@@ -10,6 +9,7 @@ from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
+import xacro
 
 
 def _resolve_profile(robot: str, description: Path, bringup: Path) -> tuple[Path, Path]:

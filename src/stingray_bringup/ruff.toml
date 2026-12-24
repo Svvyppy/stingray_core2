@@ -1,6 +1,7 @@
 extend = "../../ruff.toml"
 
 [lint.isort]
+force-sort-within-sections = true
 known-third-party = ["launch", "launch_ros"]
 
 [format]

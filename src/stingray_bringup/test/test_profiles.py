@@ -2,10 +2,10 @@
 
 import xml.etree.ElementTree as ET
 
+from ament_index_python.packages import get_package_share_path
 import pytest
 import xacro
 import yaml
-from ament_index_python.packages import get_package_share_path
 
 
 @pytest.mark.parametrize('profile, count', [('bench2', 2), ('demo', 10)])
