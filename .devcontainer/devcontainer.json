@@ -11,7 +11,10 @@
         "ms-python.python",
         "redhat.vscode-yaml",
         "editorconfig.editorconfig",
-        "github.vscode-github-actions"
+        "github.vscode-github-actions",
+        "mhutchie.git-graph",
+        "openai.chatgpt",
+        "smilerobotics.urdf"
       ],
       "settings": {
         "clangd.path": "/usr/bin/clangd-20",

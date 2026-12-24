@@ -1,0 +1,11 @@
+# Учебная компоновка, все числа условны.
+thrusters:
+  thruster_01:
+    parent: base_link_fur
+    position: [0.46, 0, 0.38]
+    rpy: [0, 0.785398, 0]
+  thruster_02:
+    parent: base_link_fur
+    position: [0.46, 0, -0.38]
+    rpy: [0, -0.785398, 0]
+
