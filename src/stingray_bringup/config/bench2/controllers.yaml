@@ -14,7 +14,7 @@ thruster_controller:
   ros__parameters:
 
     joints:
-      - thruster_1
-      - thruster_2
+      - thruster_01
+      - thruster_02
 
     interface_name: thrust

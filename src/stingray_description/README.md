@@ -77,7 +77,7 @@ ros2 launch stingray_description display.launch.py robot:=neowelt
 
 | robot | Каналы | Назначение |
 |---|---|---|
-| bench2 | thruster_1, thruster_2 | Двухканальный стенд без геометрии корпуса |
+| bench2 | thruster_01, thruster_02 | Двухканальный учебный стенд |
 | demo | thruster_01 … thruster_10 | Учебная модель с десятью каналами |
 | neowelt | thruster_01 … thruster_10 | Профиль требует измерений из CAD |
 
