@@ -1,0 +1,20 @@
+controller_manager:
+  ros__parameters:
+
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    thruster_controller:
+      type: forward_command_controller/ForwardCommandController
+
+
+thruster_controller:
+  ros__parameters:
+
+    joints:
+      - thruster_1
+      - thruster_2
+
+    interface_name: thrust

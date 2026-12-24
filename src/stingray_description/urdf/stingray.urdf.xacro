@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<robot name="stingray"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="base_link"/>
+
+    <xacro:macro name="thruster" params="name y">
+
+        <link name="${name}_link"/>
+
+        <joint name="${name}" type="continuous">
+            <parent link="base_link"/>
+            <child link="${name}_link"/>
+
+            <origin xyz="0 ${y} 0" rpy="0 0 0"/>
+            <axis xyz="1 0 0"/>
+        </joint>
+
+    </xacro:macro>
+
+    <xacro:thruster name="thruster_1" y="0.2"/>
+    <xacro:thruster name="thruster_2" y="-0.2"/>
+
+    <ros2_control name="ThrusterSystem" type="system">
+
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+
+        <joint name="thruster_1">
+            <command_interface name="thrust"/>
+            <state_interface name="thrust">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="thruster_2">
+            <command_interface name="thrust"/>
+            <state_interface name="thrust">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+    </ros2_control>
+
+</robot>
