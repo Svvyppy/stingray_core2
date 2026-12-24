@@ -1,0 +1,7 @@
+extend = "../../ruff.toml"
+
+[lint.isort]
+known-third-party = ["launch", "launch_ros"]
+
+[format]
+quote-style = "single"

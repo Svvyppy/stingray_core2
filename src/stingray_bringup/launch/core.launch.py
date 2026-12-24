@@ -6,60 +6,60 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    description = FindPackageShare("stingray_description")
-    bringup = FindPackageShare("stingray_bringup")
+    description = FindPackageShare('stingray_description')
+    bringup = FindPackageShare('stingray_bringup')
 
     urdf = PathJoinSubstitution(
         [
             description,
-            "urdf",
-            "stingray.urdf.xacro",
+            'urdf',
+            'stingray.urdf.xacro',
         ]
     )
 
     controllers = PathJoinSubstitution(
         [
             bringup,
-            "config",
-            "controllers.yaml",
+            'config',
+            'controllers.yaml',
         ]
     )
 
     robot_description = ParameterValue(
-        Command(["xacro ", urdf]),
+        Command(['xacro ', urdf]),
         value_type=str,
     )
 
     robot_state_publisher = Node(
-        package="robot_state_publisher",
-        executable="robot_state_publisher",
-        parameters=[{"robot_description": robot_description}],
-        output="screen",
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{'robot_description': robot_description}],
+        output='screen',
     )
 
     controller_manager = Node(
-        package="controller_manager",
-        executable="ros2_control_node",
+        package='controller_manager',
+        executable='ros2_control_node',
         parameters=[controllers],
-        output="screen",
+        output='screen',
     )
 
     joint_state_broadcaster = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster"],
-        output="screen",
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_state_broadcaster'],
+        output='screen',
     )
 
     thruster_controller = Node(
-        package="controller_manager",
-        executable="spawner",
+        package='controller_manager',
+        executable='spawner',
         arguments=[
-            "thruster_controller",
-            "--param-file",
+            'thruster_controller',
+            '--param-file',
             controllers,
         ],
-        output="screen",
+        output='screen',
     )
 
     return LaunchDescription(
