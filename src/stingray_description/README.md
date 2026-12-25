@@ -10,7 +10,7 @@ source install/local_setup.bash
 ros2 launch stingray_description display.launch.py robot:=demo
 ```
 
-По умолчанию запускается учебная модель `demo` из `test/fixtures/demo/`.
+По умолчанию запускается учебная модель `demo` из `robots/demo/`.
 Все размеры, расположение десяти движителей, VN100 и глубиномера придуманы
 для визуализации. Начало координат выбрано в центре коробки.
 Не используйте эти данные для управления аппаратом.
@@ -21,7 +21,7 @@ ros2 launch stingray_description display.launch.py robot:=demo
 ```bash
 source install/local_setup.bash
 pkg_share="$(ros2 pkg prefix --share stingray_description)"
-xacro "$pkg_share/fixtures/demo/robot.urdf.xacro" > /tmp/demo.urdf
+xacro "$pkg_share/robots/demo/robot.urdf.xacro" > /tmp/demo.urdf
 ros2 run tf2_ros tf2_echo base_link base_link_fur
 ```
 
@@ -67,3 +67,39 @@ ros2 launch stingray_description display.launch.py robot:=neowelt
 и красную ось +X по вектору положительной силы на аппарат.
 Выступ на цилиндре отмечает эту сторону. Для проверки чисел используйте
 `ros2 run tf2_ros tf2_echo base_link_fur thruster_01_link`.
+
+## Виртуальный стенд ros2_control
+
+Оба launch-файла выбирают модель по `robots/<robot>/robot.urdf.xacro`.
+Для просмотра геометрии используй display.launch.py. Для проверки команд
+запускай core.launch.py отдельно. Он передаёт Xacro аргумент `mock_control:=true`
+и загружает `stingray_bringup/config/<robot>/controllers.yaml`.
+
+| robot | Каналы | Назначение |
+|---|---|---|
+| bench2 | thruster_01, thruster_02 | Двухканальный учебный стенд |
+| demo | thruster_01 … thruster_10 | Учебная модель с десятью каналами |
+| neowelt | thruster_01 … thruster_10 | Профиль требует измерений из CAD |
+
+После сборки и подключения окружения запусти один стенд.
+
+```bash
+ros2 launch stingray_bringup core.launch.py robot:=demo use_rviz:=false
+```
+
+Во втором терминале подключи ту же рабочую область. Проверь, что оба
+контроллера активны и у каждого движителя доступен интерфейс thrust.
+Команды ниже предназначены только для изолированного mock-стенда demo.
+
+```bash
+source install/local_setup.bash
+ros2 control list_controllers
+ros2 control list_hardware_interfaces
+ros2 topic pub --once /thruster_controller/commands std_msgs/msg/Float64MultiArray '{data: [1,2,3,4,5,6,7,8,9,10]}'
+ros2 topic echo --once /dynamic_joint_states
+```
+
+Сверь значения thrust по именам суставов. Порядок команды задаёт список
+joints в YAML. GenericSystem зеркалирует команды в состояния. Углы вращения
+винтов и динамика корпуса не вычисляются. Для проверки двух каналов останови
+первый launch, выбери `robot:=bench2` и передай массив из двух чисел.

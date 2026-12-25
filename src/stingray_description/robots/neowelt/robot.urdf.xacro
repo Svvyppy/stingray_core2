@@ -2,4 +2,9 @@
 <robot name="neowelt" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find stingray_description)/urdf/common/vehicle.xacro"/>
   <xacro:vehicle directory="." count="10"/>
+  <xacro:arg name="mock_control" default="false"/>
+  <xacro:if value="$(arg mock_control)">
+    <xacro:include filename="$(find stingray_description)/urdf/common/mock_thrusters.xacro"/>
+    <xacro:mock_thrusters names="${python.sorted(xacro.load_yaml('thrusters.yaml').thrusters)}"/>
+  </xacro:if>
 </robot>
