@@ -1,0 +1,14 @@
+# Заполните по CAD в base_link_fur.
+sensors:
+  imu:
+    model: null
+    frame: imu_link
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]
+  depth:
+    model: null
+    frame: depth_link
+    parent: base_link_fur
+    position: [null, null, null]
+    rpy: [null, null, null]

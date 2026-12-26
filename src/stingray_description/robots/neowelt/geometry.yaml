@@ -1,7 +1,7 @@
-# Заполните по CAD в base_link_fur.
+# Mesh выбирается генератором по имени робота: meshes/neowelt/neowelt.STL.
 hull:
-  length: 0.6
-  height: 0.3
-  width: 0.4
+  length: null
+  height: null
+  width: null
   position: [0.0, 0.0, 0.0]
   rpy: [0.0, 0.0, 0.0]

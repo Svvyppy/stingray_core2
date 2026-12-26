@@ -1,14 +1,23 @@
-# Заполните по CAD в base_link_fur.
+# Позиции и RPY оставлены без пересчёта из 06.00 NeoWelt.urdf (parent base_link).
 sensors:
   imu:
-    model: null
+    model: vn100
+    # mesh: package://stingray_description/meshes/common/sensors/vn100.STL
     frame: imu_link
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    parent: base_link
+    position: [0.31008, 8.9905e-05, -8.0001e-05]
+    rpy: [0.0, 0.0, 0.0]
   depth:
-    model: null
+    model: pressure
+    # mesh: package://stingray_description/meshes/neowelt/pressure.STL
     frame: depth_link
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    parent: base_link
+    position: [0.040375, 0.0, -0.09978]
+    rpy: [3.1416, 0.0, 3.1416]
+  dvl:
+    model: dvl_a50
+    # mesh: package://stingray_description/meshes/common/sensors/dvlA50.STL
+    frame: dvl_link
+    parent: base_link
+    position: [0.040375, 0.0, 0.1]
+    rpy: [0.0, 0.0, 0.7854]

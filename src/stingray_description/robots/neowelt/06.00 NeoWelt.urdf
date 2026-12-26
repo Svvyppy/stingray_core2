@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="06.00 NeoWelt">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0687424457724594 -0.000897371510520376 -0.00192686552537"
+        rpy="0 0 0" />
+      <mass
+        value="13.275133817405" />
+      <inertia
+        ixx="0.0362155865856295"
+        ixy="-3.31603194400321E-05"
+        ixz="-0.000532187596276783"
+        iyy="0.0871861850629436"
+        iyz="9.29911951054895E-05"
+        izz="0.0749652641931362" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="thruster_01_Link">
+    <inertial>
+      <origin
+        xyz="0.00395889951390276 -4.01566862844914E-07 0.000559474884560512"
+        rpy="0 0 0" />
+      <mass
+        value="1.52088534458579" />
+      <inertia
+        ixx="0.00141505762452305"
+        ixy="1.52849110466164E-08"
+        ixz="-1.15347620972875E-06"
+        iyy="0.00102388237520978"
+        iyz="-1.12487714087577E-08"
+        izz="0.000992450038258759" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_01_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_01_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_01"
+    type="fixed">
+    <origin
+      xyz="0.11238 0.00025178 0"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_01_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_02_Link">
+    <inertial>
+      <origin
+        xyz="0.00395889948933295 -4.01665444817551E-07 0.000559475013434119"
+        rpy="0 0 0" />
+      <mass
+        value="1.52088534608778" />
+      <inertia
+        ixx="0.00141505763070502"
+        ixy="1.52691942393579E-08"
+        ixz="-1.15347490052411E-06"
+        iyy="0.00102388241615817"
+        iyz="-1.12464614131354E-08"
+        izz="0.0009924500852976" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_02_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_02_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_02"
+    type="fixed">
+    <origin
+      xyz="-0.17762500000041 0.000251776622252006 0"
+      rpy="-1.5707963267949 0 1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_02_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_03_Link">
+    <inertial>
+      <origin
+        xyz="0.0060048749658657 0.00544424158499288 -8.03788714242859E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.436080684705079" />
+      <inertia
+        ixx="0.00028892572266779"
+        ixy="1.87478138700367E-06"
+        ixz="-1.10479996360476E-07"
+        iyy="0.000210492494329761"
+        iyz="1.10126251657081E-08"
+        izz="0.00024055276111068" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_03_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_03_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_03"
+    type="fixed">
+    <origin
+      xyz="0.0923749999934608 -0.088000000025349 -0.0749999999997298"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_03_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_04_Link">
+    <inertial>
+      <origin
+        xyz="0.00600487495889152 0.00544424158665358 -8.0378870905895E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.436080684779824" />
+      <inertia
+        ixx="0.000288925723471528"
+        ixy="1.87478168983394E-06"
+        ixz="-1.1048152789836E-07"
+        iyy="0.000210492504899889"
+        iyz="1.10166740426709E-08"
+        izz="0.000240552751563822" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_04_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_04_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_04"
+    type="fixed">
+    <origin
+      xyz="-0.117625000005969 -0.0880000000253489 -0.0750000000006362"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_04_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_05_Link">
+    <inertial>
+      <origin
+        xyz="0.00600487486074243 0.00544424894403767 -8.03804829198063E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.436080504330413" />
+      <inertia
+        ixx="0.000288903968149554"
+        ixy="1.87995923130123E-06"
+        ixz="-1.24614329471147E-07"
+        iyy="0.000210468692718479"
+        iyz="8.14454318538873E-09"
+        izz="0.000240540291024203" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_05_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_05_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_05"
+    type="fixed">
+    <origin
+      xyz="-0.118044867826635 0.0880000000253489 -0.0750039785845587"
+      rpy="0 1.55184529208054 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_05_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_06_Link">
+    <inertial>
+      <origin
+        xyz="0.0060048748344966 0.00544424893533961 -8.03804582763246E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.436080505452327" />
+      <inertia
+        ixx="0.000288903969315857"
+        ixy="1.87995952177948E-06"
+        ixz="-1.24615486775921E-07"
+        iyy="0.000210468706827042"
+        iyz="8.15041129119014E-09"
+        izz="0.000240540278398788" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_06_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_06_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_06"
+    type="fixed">
+    <origin
+      xyz="0.0919551321727947 0.088000000025349 -0.0750039785836508"
+      rpy="0 1.55184529208413 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_06_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_07_Link">
+    <inertial>
+      <origin
+        xyz="-0.0218493420602954 -0.00144047086067085 0.176344290192714"
+        rpy="0 0 0" />
+      <mass
+        value="1.52087748085911" />
+      <inertia
+        ixx="0.00106964936558911"
+        ixy="-3.87456378628034E-07"
+        ixz="-0.000125706238522055"
+        iyy="0.000992454165191632"
+        iyz="1.08566197658461E-06"
+        izz="0.00136931434407071" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_07_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_07_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_07"
+    type="fixed">
+    <origin
+      xyz="-0.117625000005969 -0.0880000000253489 -0.0750000000006362"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_07_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_08_Link">
+    <inertial>
+      <origin
+        xyz="0.00395948263644796 -6.27945526077145E-07 0.000559487898551411"
+        rpy="0 0 0" />
+      <mass
+        value="1.52086746189883" />
+      <inertia
+        ixx="0.00141505596000481"
+        ixy="1.64142366603892E-08"
+        ixz="-1.15238600278187E-06"
+        iyy="0.00102389511875489"
+        iyz="-8.98729646586974E-09"
+        izz="0.00099245298622455" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_08_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_08_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_08"
+    type="fixed">
+    <origin
+      xyz="-0.297689944262054 -0.0859999999999999 0.0517962133930533"
+      rpy="1.5707963267949 -0.349065850398874 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_08_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_09_Link">
+    <inertial>
+      <origin
+        xyz="0.00395948263067392 -6.28000553754005E-07 0.000559487997377608"
+        rpy="0 0 0" />
+      <mass
+        value="1.52086746864468" />
+      <inertia
+        ixx="0.00141505595660119"
+        ixy="1.63902823472467E-08"
+        ixz="-1.15238474114196E-06"
+        iyy="0.00102389508623739"
+        iyz="-8.98534092157134E-09"
+        izz="0.000992452942139337" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_09_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_09_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_09"
+    type="fixed">
+    <origin
+      xyz="-0.297689944262051 0.0859999999999999 -0.0517962133930486"
+      rpy="-1.57079632679489 0.349065850398867 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_09_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thruster_10_Link">
+    <inertial>
+      <origin
+        xyz="0.00395951849669318 -2.22984020470385E-07 0.000559530376322129"
+        rpy="0 0 0" />
+      <mass
+        value="1.52087748498117" />
+      <inertia
+        ixx="0.00141506260478797"
+        ixy="1.39311996642138E-08"
+        ixz="-1.15271033525129E-06"
+        iyy="0.00102390105767273"
+        iyz="-7.22890491016895E-09"
+        izz="0.000992454116953819" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_10_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/thruster_10_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thruster_10"
+    type="fixed">
+    <origin
+      xyz="-0.29769 0.086 0.051796"
+      rpy="-1.5708 -0.34907 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="thruster_10_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="imu_Link">
+    <inertial>
+      <origin
+        xyz="-0.000634544421227817 -9.56947367597621E-06 0.000109539378231714"
+        rpy="0 0 0" />
+      <mass
+        value="0.00659883848097122" />
+      <inertia
+        ixx="3.81469124667454E-07"
+        ixy="-4.67820105497048E-11"
+        ixz="-9.88287878916186E-09"
+        iyy="3.82278950697713E-07"
+        iyz="-5.01543493311117E-12"
+        izz="7.23900271928394E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/imu_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/imu_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="imu"
+    type="fixed">
+    <origin
+      xyz="0.31008 8.9905E-05 -8.0001E-05"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="pressure_Link">
+    <inertial>
+      <origin
+        xyz="-6.49703691971426E-05 -4.0358688211681E-05 -0.0540104279224152"
+        rpy="0 0 0" />
+      <mass
+        value="0.272071498403251" />
+      <inertia
+        ixx="0.000171962206473461"
+        ixy="5.09077818824552E-08"
+        ixz="1.40067315233016E-08"
+        iyy="0.000169776167930564"
+        iyz="-1.58620089390176E-08"
+        izz="9.36472814803569E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/pressure_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/pressure_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="pressure"
+    type="fixed">
+    <origin
+      xyz="0.040375 0 -0.09978"
+      rpy="3.1416 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="pressure_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="dvl_Link">
+    <inertial>
+      <origin
+        xyz="-0.00262272032794275 -0.0026227911612981 0.00948834179414743"
+        rpy="0 0 0" />
+      <mass
+        value="0.541051690451166" />
+      <inertia
+        ixx="0.000145996224538293"
+        ixy="-1.00666243899677E-05"
+        ixz="-3.97792656884439E-06"
+        iyy="0.000145994637101497"
+        iyz="-3.97801112038894E-06"
+        izz="0.00025845829553736" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/dvl_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://06.00 NeoWelt/meshes/dvl_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="dvl"
+    type="fixed">
+    <origin
+      xyz="0.040375 0 0.1"
+      rpy="0 0 0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="dvl_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

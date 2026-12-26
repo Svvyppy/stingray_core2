@@ -21,15 +21,16 @@
     </joint>
   </xacro:macro>
 
-  <xacro:macro name="hull" params="data">
+  <xacro:macro name="hull" params="data model_name:=''"><!-- model_name maps to meshes/<name>/<name>.STL -->
     <xacro:property name="dimensions" value="${['length','height','width']}"/>
+    <xacro:property name="mesh" value="${data.get('mesh') or ('package://stingray_description/meshes/' + model_name + '/' + model_name + '.STL' if model_name else None)}"/>
     <xacro:property name="size" lazy_eval="false"
-      value="${[data[k] if python.type(data.get(k)) in (int,float) and isfinite(data[k]) and data[k] > 0 else xacro.fatal('geometry.yaml hull.' + k + ' — нужно положительное число') for k in dimensions]}"/>
+      value="${None if mesh else [data[k] if python.type(data.get(k)) in (int,float) and isfinite(data[k]) and data[k] > 0 else xacro.fatal('geometry.yaml hull.' + k + ' — нужно положительное число') for k in dimensions]}"/>
     <visual>
       <xacro:pose data="${data}" label="geometry.yaml hull"/>
       <geometry>
-        <xacro:if value="${bool(data.get('mesh'))}"><mesh filename="${data.mesh}"/></xacro:if>
-        <xacro:unless value="${bool(data.get('mesh'))}"><box size="${' '.join(map(str,size))}"/></xacro:unless>
+        <xacro:if value="${bool(mesh)}"><mesh filename="${mesh}"/></xacro:if>
+        <xacro:unless value="${bool(mesh)}"><box size="${' '.join(map(str,size))}"/></xacro:unless>
       </geometry>
       <material name="hull_blue"><color rgba="0.15 0.62 0.91 0.42"/></material>
     </visual>
@@ -57,16 +58,23 @@
     </xacro:if>
   </xacro:macro>
 
-  <xacro:macro name="vehicle" params="directory count">
-    <link name="base_link"/>
-    <link name="base_link_fur">
-      <xacro:hull data="${xacro.load_yaml(directory + '/geometry.yaml').hull}"/>
+  <xacro:macro name="vehicle" params="directory count use_fur:=true model_name:=''">
+    <xacro:property name="geometry" value="${xacro.load_yaml(directory + '/geometry.yaml').hull}"/>
+    <link name="base_link">
+      <xacro:unless value="${use_fur}">
+        <xacro:hull data="${geometry}" model_name="${model_name}"/>
+      </xacro:unless>
     </link>
-    <joint name="base_link_fur_joint" type="fixed">
-      <parent link="base_link"/>
-      <child link="base_link_fur"/>
-      <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
-    </joint>
+    <xacro:if value="${use_fur}">
+      <link name="base_link_fur">
+        <xacro:hull data="${geometry}"/>
+      </link>
+      <joint name="base_link_fur_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="base_link_fur"/>
+        <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
+      </joint>
+    </xacro:if>
     <xacro:property name="motors" value="${xacro.load_yaml(directory + '/thrusters.yaml').thrusters}"/>
     <xacro:devices items="${motors}" names="${['thruster_%02d' % i for i in python.range(1,count+1)]}" kind="thruster"/>
     <xacro:property name="check_count" lazy_eval="false" value="${len(motors)==count or xacro.fatal('thrusters.yaml — лишние движители')}"/>

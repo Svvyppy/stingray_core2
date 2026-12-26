@@ -1,42 +1,54 @@
-# Заполните по CAD в base_link_fur.
+# Позиции и RPY оставлены без пересчёта из 06.00 NeoWelt.urdf (parent base_link).
+# Для каждого движителя можно выбрать model: null или model: null.
 thrusters:
   thruster_01:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [0.11238, 0.00025178, 0.0]
+    rpy: [1.5708, 0.0, 1.5708]
   thruster_02:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.17762500000041, 0.000251776622252006, 0.0]
+    rpy: [-1.5707963267949, 0.0, 1.5707963267949]
   thruster_03:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [0.0923749999934608, -0.088000000025349, -0.0749999999997298]
+    rpy: [3.14159265358979, 1.5707963267949, 0.0]
   thruster_04:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.117625000005969, -0.0880000000253489, -0.0750000000006362]
+    rpy: [3.14159265358979, 1.5707963267949, 0.0]
   thruster_05:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.118044867826635, 0.0880000000253489, -0.0750039785845587]
+    rpy: [0.0, 1.55184529208054, 0.0]
   thruster_06:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [0.0919551321727947, 0.088000000025349, -0.0750039785836508]
+    rpy: [0.0, 1.55184529208413, 0.0]
+  # Совпадение положения с thruster_04 присутствует в исходном CAD.
   thruster_07:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.117625000005969, -0.0880000000253489, -0.0750000000006362]
+    rpy: [3.14159265358979, 1.5707963267949, 0.0]
   thruster_08:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.297689944262054, -0.0859999999999999, 0.0517962133930533]
+    rpy: [1.5707963267949, -0.349065850398874, 0.0]
   thruster_09:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.297689944262051, 0.0859999999999999, -0.0517962133930486]
+    rpy: [-1.57079632679489, 0.349065850398867, 0.0]
   thruster_10:
-    parent: base_link_fur
-    position: [null, null, null]
-    rpy: [null, null, null]
+    model: null
+    parent: base_link
+    position: [-0.29769, 0.086, 0.051796]
+    rpy: [-1.5708, -0.34907, 0.0]
