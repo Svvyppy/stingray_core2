@@ -12,12 +12,13 @@ sensors:
     # mesh: package://stingray_description/meshes/neowelt/pressure.STL
     frame: depth_link
     parent: base_link
-    position: [0.040375, 0.0, -0.09978]
-    rpy: [3.1416, 0.0, 3.1416]
+    position: [0.040375, 0.0, 0.1]
+    rpy: [0.0, 0.0, 0.0]
   dvl:
     model: dvl_a50
     # mesh: package://stingray_description/meshes/common/sensors/dvlA50.STL
     frame: dvl_link
     parent: base_link
-    position: [0.040375, 0.0, 0.1]
-    rpy: [0.0, 0.0, 0.7854]
+
+    position: [0.040375, 0.0, -0.09978]
+    rpy: [3.1416, 0.0, 3.1416]

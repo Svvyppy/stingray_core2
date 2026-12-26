@@ -1,54 +1,54 @@
 # Позиции и RPY скопированы без пересчёта из 06.00 NeoWelt.urdf.
 # В модели сохранена система координат parent: base_link.
-# Укажите model: T200 или model: T50 для STL; null оставляет условный цилиндр.
+# Укажите model: T200 или model: T50 для STL; T200 оставляет условный цилиндр.
 thrusters:
   thruster_01:
-    model: null
+    model: T200
     parent: base_link
     position: [0.11238, 0.00025178, 0]
     rpy: [1.5708, 0, 1.5708]
   thruster_02:
-    model: null
+    model: T200
     parent: base_link
     position: [-0.17763, 0.00025178, 0]
     rpy: [-1.5708, 0, 1.5708]
   thruster_03:
-    model: null
+    model: T50
     parent: base_link
     position: [0.092375, -0.088, 0.075]
     rpy: [3.1416, 1.5708, 0]
   thruster_04:
-    model: null
+    model: T50
     parent: base_link
     position: [-0.11763, -0.088, 0.075]
     rpy: [3.1416, 1.5708, 0]
   thruster_05:
-    model: null
+    model: T50
     parent: base_link
     position: [-0.11804, 0.088, 0.075004]
     rpy: [0, 1.5518, 0]
   thruster_06:
-    model: null
+    model: T50
     parent: base_link
     position: [0.091955, 0.088, 0.075004]
     rpy: [0, 1.5518, 0]
   thruster_07:
-    model: null
+    model: T200
     parent: base_link
     position: [-0.29769, -0.086, -0.051796]
     rpy: [1.5708, 0.34907, 0]
   thruster_08:
-    model: null
+    model: T200
     parent: base_link
     position: [-0.29769, -0.086, 0.051796]
     rpy: [1.5708, -0.34907, 0]
   thruster_09:
-    model: null
+    model: T200
     parent: base_link
     position: [-0.29769, 0.086, -0.051796]
     rpy: [-1.5708, 0.34907, 0]
   thruster_10:
-    model: null
+    model: T200
     parent: base_link
     position: [-0.29769, 0.086, 0.051796]
     rpy: [-1.5708, -0.34907, 0]

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot name="neowelt" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find stingray_description)/urdf/common/vehicle.xacro"/>
-  <xacro:vehicle directory="." count="10" use_fur="false" model_name="null"/>
+  <xacro:vehicle directory="." count="10" use_fur="false" model_name="neowelt"/>
   <xacro:arg name="mock_control" default="false"/>
   <xacro:if value="$(arg mock_control)">
     <xacro:include filename="$(find stingray_description)/urdf/common/mock_thrusters.xacro"/>
