@@ -2,11 +2,13 @@
 sensors:
   imu:
     model: vn100
-    # mesh: package://stingray_description/meshes/common/sensors/vn100.STL
+    mesh: package://stingray_description/meshes/common/sensors/vn100.STL
+    mesh_origin: [-0.018667594, 0.017902484, -0.004354526]
+    mesh_rpy: [1.570796327, 0.0, 0.0]
     frame: imu_link
     parent: base_link
     position: [0.31008, 8.9905e-05, -8.0001e-05]
-    rpy: [0.0, 0.0, 0.0]
+    rpy: [3.1416, 0.0, 0.0]
   depth:
     model: pressure
     # mesh: package://stingray_description/meshes/neowelt/pressure.STL
@@ -16,9 +18,10 @@ sensors:
     rpy: [0.0, 0.0, 0.0]
   dvl:
     model: dvl_a50
-    # mesh: package://stingray_description/meshes/common/sensors/dvlA50.STL
+    mesh: package://stingray_description/meshes/common/sensors/dvlA50.STL
+    mesh_origin: [0.080570436, -0.035806789, -0.009937200]
+    mesh_rpy: [1.570796327, 0.0, -2.3561]
     frame: dvl_link
     parent: base_link
-
     position: [0.040375, 0.0, -0.09978]
-    rpy: [3.1416, 0.0, 3.1416]
+    rpy: [3.1416, 0.0, 0.0]
