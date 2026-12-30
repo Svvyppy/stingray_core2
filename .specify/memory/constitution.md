@@ -101,15 +101,16 @@ Plans MUST support software-in-the-loop and hardware-in-the-loop verification wh
 applicable and explain which behaviors require each environment. Mock results MUST be
 identified as such so reviewers can distinguish them from physical validation.
 
-### VIII. Distributed Deployment
+### VIII. Centralized Core and Distributed Integration
 
-The platform MUST support deployment across multiple onboard computers. ROS 2 nodes MUST
-NOT assume that all peers share a host, local files or a clock. Host placement, networking
-and deployment settings MUST remain outside application logic.
+All stingray_core2 runtime components MUST operate on a single onboard computer.
+The platform MUST support integration with external applications executing on separate
+computers through explicitly defined ROS 2 interfaces. Core control loops MUST NOT require
+network communication with external applications for their internal execution.
 
-For each distributed connection, the design MUST document QoS compatibility, latency and
-clock assumptions, failure detection and recovery. Verification MUST exercise delayed or
-lost communication and reconnection to establish behavior when data becomes stale.
+Network-facing interfaces MUST define communication semantics, QoS compatibility, timing
+assumptions, failure detection and recovery behavior. Deployment configuration MUST remain
+separate from application logic.
 
 ### IX. Reproducible Development
 
@@ -208,4 +209,4 @@ review or expiry condition. A human reviewer MUST explicitly approve the excepti
 link the decision from the plan and code review. Exceptions apply only to the recorded
 scope and cannot substitute for authorization to operate physical hardware.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
+**Version**: 2.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
