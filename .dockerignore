@@ -1,3 +1,5 @@
 **
 !docker/
 !docker/Dockerfile
+
+!docker/codex

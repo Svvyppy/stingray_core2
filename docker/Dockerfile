@@ -30,3 +30,10 @@ RUN if id ubuntu >/dev/null 2>&1; then userdel -r ubuntu; fi \
     && echo 'if [[ -f install/local_setup.bash ]]; then source install/local_setup.bash; fi' >> /home/developer/.bashrc
 USER developer
 WORKDIR /home/developer
+
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /usr/local/bin/
+ENV PATH="/home/developer/.local/bin:${PATH}"
+RUN uv tool install --no-cache specify-cli==1.5.1 \
+    && specify --help > /dev/null
+
+COPY --chmod=755 docker/codex /usr/local/bin/codex
