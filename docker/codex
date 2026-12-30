@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+
+# VS Code installs the extension after the container starts.
+arch=$(uname -m)
+mapfile -t binaries < <(printf '%s\n' "$HOME"/.vscode-server/extensions/openai.chatgpt-*/bin/linux-"$arch"/codex | sort -Vr)
+for binary in "${binaries[@]}"; do
+    if [[ -x "$binary" ]]; then
+        exec "$binary" "$@"
+    fi
+done
+
+echo 'Codex CLI unavailable. Install openai.chatgpt in the VS Code Dev Container.' >&2
+exit 127

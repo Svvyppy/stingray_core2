@@ -1,7 +1,11 @@
-# Заполните по CAD в base_link_fur.
+# Mesh выбирается генератором по имени робота: meshes/neowelt/neowelt.STL.
+# Visual alignment: local STL Z -> base_link -X, Y -> +Z, X -> -Y.
+# 180-degree yaw is applied to the hull mesh visual only.
 hull:
-  length: 0.6
-  height: 0.3
-  width: 0.4
+  length: null
+  height: null
+  width: null
   position: [0.0, 0.0, 0.0]
   rpy: [0.0, 0.0, 0.0]
+  mesh_origin: [0.27191216, 0.0, 0.01]
+  mesh_rpy: [1.570796327, 0.0, -1.570796327]

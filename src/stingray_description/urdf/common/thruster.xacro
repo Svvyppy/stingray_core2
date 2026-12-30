@@ -1,20 +1,24 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="thruster" params="name data">
+    <xacro:property name="model" value="${data.get('model')}"/>
+    <xacro:property name="valid_model" lazy_eval="false"
+      value="${model in (None, 'T200', 'T50') or xacro.fatal('thrusters.yaml ' + name + '.model — допустимы T200 или T50')}"/>
+    <xacro:property name="mesh" value="${data.get('mesh') or ('package://stingray_description/meshes/common/thruster/' + model + '.STL' if model else None)}"/>
+    <xacro:property name="mesh_scale" value="${data.get('mesh_scale') or ([0.001, 0.001, 0.001] if model in ('T200', 'T50') else [1.0, 1.0, 1.0])}"/>
+    <xacro:property name="default_mesh_origin" value="${[-0.056339546, -0.048682598, 0.048330891] if model == 'T200' else [-0.050313234, -0.042443926, 0.037658259]}"/>
+    <xacro:property name="mesh_origin" value="${data.get('mesh_origin') or (default_mesh_origin if model in ('T200', 'T50') else [0.0, 0.0, 0.0])}"/>
+    <xacro:property name="mesh_rpy" value="${data.get('mesh_rpy') or ([0.0, pi / 2, 0.0] if model in ('T200', 'T50') else [0.0, 0.0, 0.0])}"/>
     <link name="${name}_link">
       <visual>
-        <xacro:if value="${bool(data.get('mesh'))}">
-          <geometry><mesh filename="${data.mesh}"/></geometry>
+        <xacro:if value="${bool(mesh)}">
+          <origin xyz="${' '.join(map(str, mesh_origin))}" rpy="${' '.join(map(str, mesh_rpy))}"/>
+          <geometry><mesh filename="${mesh}" scale="${' '.join(map(str, mesh_scale))}"/></geometry>
         </xacro:if>
-        <xacro:unless value="${bool(data.get('mesh'))}">
+        <xacro:unless value="${bool(mesh)}">
           <origin rpy="0 ${pi/2} 0"/>
           <geometry><cylinder radius="0.065" length="0.12"/></geometry>
         </xacro:unless>
         <material name="${name}_body"><color rgba="0.15 0.21 0.28 1"/></material>
-      </visual>
-      <visual>
-        <origin xyz="0.078 0 0" rpy="0 ${pi/2} 0"/>
-        <geometry><cylinder radius="0.03" length="0.036"/></geometry>
-        <material name="${name}_positive"><color rgba="1 0.2 0.05 1"/></material>
       </visual>
     </link>
     <xacro:fixed frame="${name}_link" data="${data}" label="thrusters.yaml ${name}"/>
